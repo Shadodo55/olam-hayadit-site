@@ -2,15 +2,7 @@
  * Button/link-button class names. One place for sizes and variants so every
  * control has the same 44px+ touch target and focus behaviour.
  */
-type Variant =
-  | "solid"
-  | "outline"
-  | "quiet"
-  | "onDark"
-  | "paper"
-  | "onAccent"
-  | "outlineOnAccent"
-  | "highlight";
+type Variant = "solid" | "outline" | "quiet" | "onDark" | "paper" | "highlight";
 type Size = "md" | "sm";
 
 const base =
@@ -22,12 +14,8 @@ const variants: Record<Variant, string> = {
   quiet: "text-ink underline-offset-4 hover:underline",
   onDark: "border border-on-band/40 text-on-band hover:bg-on-band/10",
   paper: "bg-paper text-ink hover:bg-surface",
-  /** On an accent colour block (home hero). */
-  onAccent: "bg-on-accent text-accent hover:opacity-90",
-  /** Brass: the primary action on a dark band. */
-  highlight: "bg-highlight text-on-highlight hover:bg-highlight/90",
-  outlineOnAccent:
-    "border-2 border-on-accent text-on-accent hover:bg-on-accent/10",
+  /** The primary action on a navy band (hero, footer): a stone fill. */
+  highlight: "bg-highlight text-on-highlight hover:bg-surface",
 };
 
 const sizes: Record<Size, string> = {

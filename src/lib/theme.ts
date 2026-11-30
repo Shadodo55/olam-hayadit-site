@@ -9,9 +9,10 @@
  * (and its tests, themes.spec.ts) back. To drop them for good, delete their
  * CSS blocks, the picker, its head script and the theme test.
  */
-export const themes = ["logo", "petrol", "classic"] as const;
+export const themes = ["gallery", "logo", "petrol", "classic"] as const;
 export type Theme = (typeof themes)[number];
-export const defaultTheme: Theme = "logo";
+/** DESIGN.md ("Gallery"): the base tokens in globals.css (@theme). */
+export const defaultTheme: Theme = "gallery";
 
 // v2: the default changed to the new logo; earlier picks start over.
 export const THEME_STORAGE_KEY = "olam-hayadit.theme.v2";

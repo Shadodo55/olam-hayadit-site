@@ -22,23 +22,26 @@ export const plex = IBM_Plex_Sans_Hebrew({
 });
 
 /**
- * Display face of the default ("logo") theme: rounded and heavy like the
- * logo's lettering. Variable, so titles can pair a light line with a heavy one.
+ * Display face of the previous ("logo") theme: rounded and heavy like the
+ * logo's lettering. Not preloaded: only that theme uses it.
  */
 export const rubik = Rubik({
   subsets: ["hebrew", "latin"],
   weight: "variable",
   variable: "--font-rubik",
   display: "swap",
+  preload: false,
 });
 
-/** Serif display face for the "classic" theme. */
+/**
+ * Display face of the default ("gallery") theme, and of "classic": a Hebrew
+ * serif with Latin, so both languages share one voice (DESIGN.md §2).
+ */
 export const frankRuhl = Frank_Ruhl_Libre({
   subsets: ["hebrew", "latin"],
   weight: "variable",
   variable: "--font-frank-ruhl",
   display: "swap",
-  preload: false,
 });
 
 /** Text and UI, in every theme. */

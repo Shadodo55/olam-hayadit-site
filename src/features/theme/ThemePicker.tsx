@@ -21,6 +21,7 @@ import {
 // A preview of OTHER themes, so it cannot use the active theme's tokens.
 // Keep in sync with globals.css (paper, accent, band, highlight).
 const swatches: Record<Theme, readonly string[]> = {
+  gallery: ["#f6f3ee", "#00706f", "#042040", "#8a6a2f"],
   petrol: ["#ffffff", "#0e5e66", "#0d2b2f", "#d4b98a"],
   logo: ["#ffffff", "#02a6ac", "#042040", "#f0b03f"],
   classic: ["#f5f1ea", "#d8c49c", "#1e1d1b", "#d8c49c"],

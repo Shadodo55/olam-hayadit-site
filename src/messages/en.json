@@ -366,8 +366,9 @@
     "button": "Colour theme",
     "legend": "Choose a colour theme (demo)",
     "note": "A preview to help choose the site's design. Your choice is saved only in this browser.",
+    "gallery": "Gallery (default)",
     "petrol": "Petrol",
-    "logo": "New logo (default)",
+    "logo": "Logo (previous look)",
     "classic": "Classic (first design)"
   },
   "forms": {

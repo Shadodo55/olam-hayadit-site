@@ -197,7 +197,7 @@ async function CatalogLayout({
 
         <header className="mt-6 grid gap-4 lg:grid-cols-12">
           <h1
-            className="text-4xl before:mb-5 before:block before:h-[3px] before:w-11 before:rounded-sm before:bg-accent sm:text-5xl lg:col-span-7"
+            className="text-4xl before:mb-5 before:block before:h-[3px] before:w-11 before:rounded-sm before:bg-brass sm:text-5xl lg:col-span-7"
             lang={title.isFallback ? "he" : undefined}
           >
             {title.value}

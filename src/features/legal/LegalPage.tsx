@@ -91,7 +91,7 @@ export async function LegalPage({
       {/* The accessibility statement is required by law and describes the
           site as built, so it is published as is; the others await a lawyer. */}
       {page !== "accessibility" && (
-        <p className="mt-10 max-w-prose rounded-sm border-2 border-highlight bg-paper p-4 font-semibold">
+        <p className="mt-10 max-w-prose rounded-sm border-2 border-brass bg-field p-4 font-semibold">
           {t("draft")}
         </p>
       )}

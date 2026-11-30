@@ -140,6 +140,8 @@ test.describe("content pages", () => {
     await page.goto("/brands");
     await page.locator("main ul a").first().click();
     await expect(page.locator("h1")).toHaveCount(1);
+    // Client-side navigation: the new <title> lands a moment after the page.
+    await expect(page).toHaveTitle(/\S/);
     await expectNoAxeViolations(page);
 
     await page.goto("/projects");
@@ -147,6 +149,7 @@ test.describe("content pages", () => {
     test.skip((await project.count()) === 0, "no projects in the CMS");
     await project.click();
     await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page).toHaveTitle(/\S/);
     await expectNoAxeViolations(page);
   });
 });

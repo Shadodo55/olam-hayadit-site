@@ -260,7 +260,7 @@ function PriceFilter({
         onKeyDown={(e) => {
           if (e.key === "Enter") commit();
         }}
-        className="mt-1 min-h-11 w-full rounded-sm border border-line-strong bg-paper px-3 tabular"
+        className="mt-1 min-h-11 w-full rounded-sm border border-line-strong bg-field px-3 tabular"
       />
     </div>
   );

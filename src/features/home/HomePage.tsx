@@ -239,7 +239,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
         >
           <div className="on-dark -mx-4 bg-band px-6 py-10 text-on-band sm:-mx-6 sm:px-10 sm:py-12 lg:relative lg:z-10 lg:col-span-7 lg:mx-0 lg:-mt-72 lg:self-start lg:px-12 lg:py-14 xl:col-span-6">
             <p
-              className="rise inline-flex items-center gap-2 rounded-full border border-on-band/25 px-3 py-1.5 text-sm"
+              className="rise inline-flex items-center gap-2 rounded-sm border border-on-band/25 px-3 py-1.5 text-sm"
               style={order(0)}
             >
               <OpenStatus
@@ -329,8 +329,8 @@ export async function HomePage({ locale }: { locale: Locale }) {
             className="mt-10 grid grid-cols-2 gap-2 lg:col-span-5 lg:mt-12 lg:self-start xl:col-span-6"
           >
             {years && (
-              <li className="flex min-h-44 flex-col justify-end bg-accent p-5 text-on-accent sm:min-h-52 sm:p-7">
-                <p className="display-title text-5xl title-strong sm:text-6xl">
+              <li className="flex min-h-44 flex-col justify-end bg-surface p-5 sm:min-h-52 sm:p-7">
+                <p className="display-title text-5xl title-strong text-ink sm:text-6xl">
                   <span className="sr-only">{years}+</span>
                   <span aria-hidden="true" dir="ltr">
                     <span
@@ -343,7 +343,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
                 <p className="mt-2 font-display text-lg font-semibold">
                   {t("yearsLabel")}
                 </p>
-                <p className="text-sm">{t("yearsBody")}</p>
+                <p className="text-sm text-ink-muted">{t("yearsBody")}</p>
               </li>
             )}
             {openDays > 0 && (
@@ -380,12 +380,12 @@ export async function HomePage({ locale }: { locale: Locale }) {
                 </Link>
               </li>
             )}
-            {/* Gold is the action colour, so this tile is a way in (to the
-                visit page), not just a fact. */}
-            <li className="flex">
+            {/* Navy is the action colour, so the one navy tile is a way in
+                (to the visit page), not just a fact. */}
+            <li className="on-dark flex">
               <Link
                 href={localeHref(locale, pagePaths.visit)}
-                className="flex min-h-44 w-full flex-col justify-end bg-highlight p-5 text-on-highlight transition-colors hover:bg-highlight/85 sm:min-h-52 sm:p-7"
+                className="flex min-h-44 w-full flex-col justify-end bg-band p-5 text-on-band transition-colors duration-150 hover:bg-ink sm:min-h-52 sm:p-7"
               >
                 <PinIcon width={36} height={36} aria-hidden="true" />
                 <span className="mt-3 flex items-center gap-2 font-display text-lg font-semibold">
@@ -632,8 +632,11 @@ export async function HomePage({ locale }: { locale: Locale }) {
         </section>
       )}
 
-      {/* Professionals: the brand colour as a full-width band */}
-      <section aria-labelledby="home-pro" className="bg-accent text-on-accent">
+      {/* Professionals: the brand navy as a full-width band */}
+      <section
+        aria-labelledby="home-pro"
+        className="on-dark bg-band text-on-band"
+      >
         <div
           className={`${container} grid gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:items-center`}
         >
@@ -644,13 +647,13 @@ export async function HomePage({ locale }: { locale: Locale }) {
             <p className="mt-5 max-w-xl text-lg">{t("proBody")}</p>
             <Link
               href={localeHref(locale, pagePaths.professionals)}
-              className={buttonClass("onAccent", "md", "mt-8")}
+              className={buttonClass("highlight", "md", "mt-8")}
             >
               {t("proCta")}
             </Link>
           </div>
           {proPhone && (
-            <div className="border-on-accent/30 lg:col-span-5 lg:border-s lg:ps-12">
+            <div className="border-on-band/20 lg:col-span-5 lg:border-s lg:ps-12">
               <p className="text-lg">{t("proPhoneLabel")}</p>
               <a
                 href={`tel:${proPhone.e164}`}
@@ -667,7 +670,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
                     href={whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={buttonClass("outlineOnAccent", "md", "mt-6")}
+                    className={buttonClass("onDark", "md", "mt-6")}
                   >
                     <ChatIcon />
                     {header("whatsapp")}
