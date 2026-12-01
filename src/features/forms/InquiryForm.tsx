@@ -40,7 +40,7 @@ const MAX_LENGTH: Record<InquiryField, number> = {
 };
 
 const input =
-  "mt-2 block min-h-12 w-full rounded-sm border bg-paper px-3 py-2 text-base text-ink";
+  "mt-2 block min-h-12 w-full rounded-sm border bg-field px-3 py-2 text-base text-ink";
 
 /**
  * The contact / professionals form. Validates with the same rules as the

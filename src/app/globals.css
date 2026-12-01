@@ -2,61 +2,96 @@
 
 /*
  * Design tokens, semantic (what a colour is FOR, not what it looks like).
- * Three themes, switchable with <html data-theme="…"> (see lib/theme.ts):
- *   logo    (default) the store's logo: navy + teal, brass for actions
+ * The design system is DESIGN.md ("Gallery"). Themes are switchable with
+ * <html data-theme="…"> (see lib/theme.ts; the picker is off on the site):
+ *   gallery (default) warm stone, ink, logo navy for actions, deep teal links
+ *   logo    the previous look: white, navy + teal blocks, gold actions
  *   petrol  deep petrol + brass (chosen before the new logo)
  *   classic the original cream / brass / serif look
  *
- * Contrast is checked by axe in every theme (tests/e2e/themes.spec.ts):
+ * Contrast (measured, see DESIGN.md §1), checked by axe on every page:
  *   ink, ink-muted, accent-ink on paper/surface >= 4.5:1
- *   on-accent on accent, on-button on button, on-band on band,
- *   accent-on-band on band, on-highlight on highlight >= 4.5:1
- *   line-strong on paper >= 3:1 (UI borders)
- *   accent is for colour BLOCKS (with on-accent text) and large text only.
+ *   on-button on button, on-band on band, accent-on-band on band,
+ *   on-highlight on highlight, on-brass on brass >= 4.5:1
+ *   line-strong on paper/field >= 3:1 (UI borders)
+ *   accent (logo teal, 2.7:1 on stone) and brass (4.54:1) are never text.
  */
 @theme {
-  /* theme "logo" (default): the store's logo, navy + teal, brass for actions */
+  /* theme "gallery" (default): DESIGN.md */
+  --color-paper: #f6f3ee;
+  --color-surface: #ece6dc;
+  /* Input and select backgrounds, so fields read as fields on stone. */
+  --color-field: #ffffff;
+  --color-ink: #1a1f2b;
+  --color-ink-muted: #5e6370;
+  /* Logo teal: the logo and decoration only. */
+  --color-accent: #02a6ac;
+  --color-on-accent: #042040;
+  /* Deep teal: links and small accents. */
+  --color-accent-ink: #00706f;
+  --color-button: #042040;
+  --color-on-button: #ffffff;
+  /* The main action on a navy band (hero, footer): a stone fill. */
+  --color-highlight: #f6f3ee;
+  --color-on-highlight: #042040;
+  /* Brass: hairlines, hover underlines and the "New" badge. Never text. */
+  --color-brass: #8a6a2f;
+  --color-on-brass: #ffffff;
+  --color-band: #042040;
+  --color-on-band: #f6f3ee;
+  --color-patina: #2e6b3f;
+  /* Form errors, the same in every theme (>= 5.6:1 on every paper colour). */
+  --color-danger: #a3261b;
+  --color-line: #d9d2c6;
+  --color-line-strong: #857f73;
+  --color-wordmark: #042040;
+  --color-wordmark-on-band: #ffffff;
+  /* The second line of the name (deep teal, 5.3:1 on stone). */
+  --color-wordmark-accent: #00706f;
+  --color-accent-on-band: #5fd0d4;
+
+  --font-display: var(--font-frank-ruhl), "Times New Roman", serif;
+  --font-sans: var(--font-assistant), "Arial", sans-serif;
+  /* The name, heavy and upright like the logo's lettering. */
+  --font-wordmark: var(--font-assistant), "Arial", sans-serif;
+
+  --radius-sm: 2px;
+}
+
+:root {
+  /* Two-weight titles, like the logo's two lines: a regular serif line, then
+     a heavier one (.title-strong). Headings are medium. */
+  --display-weight: 400;
+  --display-strong-weight: 600;
+  --heading-weight: 500;
+  --heading-tracking: -0.01em;
+  --wordmark-shadow: none;
+  --wordmark-weight: 800;
+}
+
+/* The previous look (white, navy + teal blocks, gold actions, Rubik). */
+[data-theme="logo"] {
   --color-paper: #ffffff;
   --color-surface: #eef4f5;
   --color-ink: #0c1d33;
   --color-ink-muted: #4a5b6d;
-  --color-accent: #02a6ac;
-  --color-on-accent: #042040;
   --color-accent-ink: #007279;
-  --color-button: #042040;
-  --color-on-button: #ffffff;
-  /* Brass: the metal of the products. The main action (catalog) and the
-     colour blocks that should catch the eye; always with navy text. */
   --color-highlight: #f0b03f;
   --color-on-highlight: #042040;
-  --color-band: #042040;
+  --color-brass: #007279;
   --color-on-band: #ffffff;
   --color-patina: #2e8b57;
-  /* Form errors, the same in every theme (>= 5.6:1 on every paper colour). */
   --color-danger: #b42318;
   --color-line: #dbe5e8;
   --color-line-strong: #7b8a99;
-  --color-wordmark: #042040;
-  --color-wordmark-on-band: #ffffff;
-  /* The second line of the name (teal, >= 3:1 as large heavy text). */
   --color-wordmark-accent: #029ca2;
   --color-accent-on-band: #02a6ac;
-
   --font-display: var(--font-rubik), "Arial", sans-serif;
-  --font-sans: var(--font-assistant), "Arial", sans-serif;
-
+  --font-wordmark: var(--font-rubik), "Arial", sans-serif;
   --radius-sm: 4px;
-}
-
-:root {
-  /* Two-weight titles, like the logo's two lines: a light line, then a
-     heavy one (.title-strong). h2/h3 are semibold; the name is heavy. */
   --display-weight: 300;
   --display-strong-weight: 700;
   --heading-weight: 600;
-  --heading-tracking: -0.01em;
-  --wordmark-shadow: none;
-  --wordmark-weight: 800;
 }
 
 /* Deep petrol + brass (the store's choice before the new logo). */
@@ -81,6 +116,7 @@
   --color-wordmark-accent: #0e5e66;
   --color-accent-on-band: #d4b98a;
   --font-display: var(--font-plex), "Arial", sans-serif;
+  --font-wordmark: var(--font-plex), "Arial", sans-serif;
   --display-weight: 300;
   --display-strong-weight: 500;
   --heading-weight: 500;
@@ -111,6 +147,7 @@
   --color-wordmark-accent: #7a5a22;
   --color-accent-on-band: #d8c49c;
   --font-display: var(--font-frank-ruhl), "Times New Roman", serif;
+  --font-wordmark: var(--font-frank-ruhl), "Times New Roman", serif;
   --radius-sm: 2px;
   --display-weight: 400;
   --display-strong-weight: 600;
@@ -166,7 +203,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid var(--color-band);
     outline-offset: 3px;
   }
 
@@ -220,7 +257,7 @@
  * Always >= 20px and heavy, so it counts as large text (3:1 contrast).
  */
 @utility wordmark {
-  font-family: var(--font-display);
+  font-family: var(--font-wordmark);
   font-weight: var(--wordmark-weight);
   text-shadow: var(--wordmark-shadow);
   letter-spacing: -0.01em;
@@ -263,7 +300,7 @@
     width: 2.75rem;
     height: 3px;
     margin-block-end: 0.875rem;
-    background-color: var(--color-accent);
+    background-color: var(--color-brass);
     border-radius: var(--radius-sm);
   }
   @media (width >= 40rem) {

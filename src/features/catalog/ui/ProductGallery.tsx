@@ -92,7 +92,7 @@ export function ProductGallery({
         <div
           role="group"
           aria-label={t("viewsLabel")}
-          className="mb-3 inline-flex rounded-full border border-line-strong p-1"
+          className="mb-3 inline-flex rounded-sm border border-line-strong p-1"
         >
           {(["photos", "scene"] as const).map((option) => (
             <button
@@ -100,7 +100,7 @@ export function ProductGallery({
               type="button"
               aria-pressed={view === option}
               onClick={() => showView(option)}
-              className={`min-h-10 rounded-full px-4 text-sm font-semibold transition-colors ${
+              className={`min-h-11 rounded-sm px-4 text-sm font-semibold transition-colors ${
                 view === option
                   ? "bg-button text-on-button"
                   : "text-ink hover:bg-surface"

@@ -34,7 +34,7 @@ export async function PageHeader({
       />
       <span
         aria-hidden="true"
-        className="mt-6 block h-[3px] w-11 rounded-sm bg-accent"
+        className="mt-6 block h-[3px] w-11 rounded-sm bg-brass"
       />
       <h1 className="mt-5 text-4xl sm:text-5xl" lang={titleLang}>
         {title}

@@ -81,7 +81,7 @@ export function SearchView({
               aria-describedby="search-hint"
               autoComplete="off"
               enterKeyHint="search"
-              className="min-h-12 w-full rounded-sm border border-line-strong bg-paper ps-10 pe-3 text-lg"
+              className="min-h-12 w-full rounded-sm border border-line-strong bg-field ps-10 pe-3 text-lg"
             />
           </div>
         </div>

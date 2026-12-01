@@ -193,7 +193,7 @@ export function MyListView({
                       if (Number.isFinite(qty) && qty >= 1)
                         updateList((l) => setQty(l, line.sku, qty));
                     }}
-                    className="h-11 w-16 border-y border-line-strong bg-paper text-center tabular"
+                    className="h-11 w-16 border-y border-line-strong bg-field text-center tabular"
                   />
                   <button
                     type="button"

@@ -31,7 +31,7 @@ export function ProductCard({
   const price = formatPrice(card.priceMin, locale);
 
   return (
-    <article className="group relative flex h-full flex-col transition-transform duration-300 hover:-translate-y-1 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-ink">
+    <article className="group relative flex h-full flex-col has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-band">
       <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-surface">
         {card.image ? (
           <>
@@ -58,9 +58,9 @@ export function ProductCard({
           </>
         ) : null}
         <div className="absolute start-2 top-2 flex flex-wrap gap-1">
-          {/* Teal, not the gold: gold is kept for the main buttons. */}
+          {/* Brass: a small mark, never an action (DESIGN.md §6). */}
           {showNew && card.isNew && (
-            <span className="rounded-sm bg-accent px-2 py-0.5 text-xs font-bold text-on-accent">
+            <span className="rounded-sm bg-brass px-2 py-0.5 text-xs font-bold text-on-brass">
               {t("new")}
             </span>
           )}
@@ -73,7 +73,7 @@ export function ProductCard({
       </div>
 
       <Heading
-        className="mt-3 font-display text-lg leading-snug group-hover:text-accent-ink"
+        className="mt-3 font-display text-lg leading-snug decoration-brass underline-offset-4 group-hover:underline"
         lang={title.isFallback ? "he" : undefined}
       >
         {/* No prefetch: a listing can hold hundreds of cards, and loading

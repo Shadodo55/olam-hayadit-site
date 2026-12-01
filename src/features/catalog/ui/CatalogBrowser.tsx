@@ -138,7 +138,7 @@ export function CatalogBrowser({
                   onChange={(e) =>
                     update({ ...state, sort: e.target.value as SortKey })
                   }
-                  className="h-11 appearance-none rounded-sm border border-line-strong bg-paper ps-3 pe-9"
+                  className="h-11 appearance-none rounded-sm border border-line-strong bg-field ps-3 pe-9"
                 >
                   {SORT_KEYS.map((key) => (
                     <option key={key} value={key}>

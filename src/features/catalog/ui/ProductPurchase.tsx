@@ -133,7 +133,7 @@ function PurchaseView({
 
       <p className="mt-4 flex items-baseline gap-2">
         <span
-          className="font-display text-4xl tabular"
+          className="text-4xl font-semibold tabular"
           data-testid="variant-price"
         >
           {formatPrice(variant.price, locale)}
