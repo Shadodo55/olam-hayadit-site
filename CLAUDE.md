@@ -102,3 +102,9 @@ Architecture rules: UI components never query Sanity. Domain types come from `sr
 - No third-party requests (maps, analytics, embeds) before cookie consent; a test enforces it.
 - The site stays `noindex` until launch (`NEXT_PUBLIC_ALLOW_INDEXING=true` switches the pages, `robots.txt` and the sitemap).
 - Git: feature branch, pull request to `main`, merge only after CI passes. Pushing to `main` deploys. GitHub Actions minutes are limited, so content rebuilds run build and deploy only.
+
+## Working in Orca
+
+- Each task runs in its own worktree (config in `orca.yaml`; `.env.local` is copied in through `.worktreeinclude`).
+- If the default port (3000) is busy, run the dev server on another port: `npm run dev -- -p 3001`.
+- After UI changes, verify in Orca's built-in browser with `orca snapshot`, including a mobile width, before saying the work is done.

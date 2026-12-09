@@ -1,0 +1,17 @@
+# Orca workspace config for olam-hayadit-site.
+# Each worktree gets its own node_modules (nothing shared between worktrees).
+# Commands are node one-liners so they behave the same in cmd.exe and bash.
+
+scripts:
+  # npm ci from package-lock.json; if the lockfile is out of sync, fall back to npm install.
+  setup: |
+    node -e "const c=require('child_process'),o={stdio:'inherit'};try{c.execSync('npm ci',o)}catch(e){console.log('npm ci failed, falling back to npm install');c.execSync('npm install',o)}"
+
+setupAgentStartupPolicy: wait-for-setup
+
+defaultTabs:
+  - title: Agent
+  # Tab commands don't wait for setup: wait until npm has finished writing node_modules, then run `npm run dev`.
+  # Next picks the next free port by itself if 3000 is taken.
+  - title: Dev server
+    command: node -e "const f=require('fs'),m='node_modules/.package-lock.json',t=Date.now();if(!f.existsSync(m))console.log('Waiting for setup (npm install) to finish...');(function w(){if(f.existsSync(m))return;if(Date.now()-t>9e5){console.error('Timed out waiting for node_modules. Run npm ci, then npm run dev.');process.exit(1)}setTimeout(w,2000)})()" && npm run dev
