@@ -1,5 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import {
+  hasSeveralFinishes,
+  isSample,
+  productPathWhere,
+  productPathsWhere,
+} from "./content-index";
 
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 
@@ -150,15 +156,11 @@ test.describe("product page", () => {
 
   test("choosing a variant updates SKU, URL and the WhatsApp message", async ({
     page,
+    request,
   }) => {
-    // A product with several finishes and sizes.
-    await page.goto("/catalog/handles/kitchen-furniture");
-    await page
-      .locator("main article")
-      .filter({ has: page.locator("span.sr-only", { hasText: /גימורים/ }) })
-      .first()
-      .locator("h3 a")
-      .click();
+    const path = await productPathWhere(request, hasSeveralFinishes);
+    test.skip(!path, "no product with several finishes in the CMS");
+    await page.goto(path!);
     const sku = page.getByTestId("variant-sku");
     const before = await sku.textContent();
     const finishes = page
@@ -202,21 +204,29 @@ test.describe("product page", () => {
     await expect(zoom).toBeFocused();
   });
 
-  test("sample products are clearly marked", async ({ page }) => {
-    const path = await firstProductPath(page);
-    await page.goto(path);
+  test("sample products are clearly marked", async ({ page, request }) => {
+    const path = await productPathWhere(request, isSample);
+    test.skip(!path, "no sample products in the CMS");
+    await page.goto(path!);
     await expect(page.getByRole("note")).toContainText("מוצר לדוגמה");
   });
 });
 
-test("choosing a finish shows the photo in that finish", async ({ page }) => {
-  await page.goto("/catalog/handles/kitchen-furniture");
-  await page
-    .locator("main article")
-    .filter({ has: page.locator("span.sr-only", { hasText: /גימורים/ }) })
-    .first()
-    .locator("h3 a")
-    .click();
+test("choosing a finish shows the photo in that finish", async ({
+  page,
+  request,
+}) => {
+  // Needs a product with several finishes and photos tagged by finish in the
+  // CMS (thumbnails carry data-finish); without tags the photo stays put.
+  let found = false;
+  for (const path of await productPathsWhere(request, hasSeveralFinishes)) {
+    await page.goto(path);
+    if (await page.locator("[data-finish]").count()) {
+      found = true;
+      break;
+    }
+  }
+  test.skip(!found, "no product with a photo per finish in the CMS");
   // The large photo's alt text names its finish (from the CMS).
   const photo = page.getByTestId("gallery-main").locator("img");
   const finishes = page

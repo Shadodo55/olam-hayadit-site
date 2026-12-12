@@ -158,6 +158,7 @@ export function ProductGallery({
             <li key={image.src}>
               <button
                 type="button"
+                data-finish={image.finish}
                 onClick={() => {
                   setIndex(i);
                   showView("photos");
