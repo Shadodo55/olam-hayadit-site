@@ -84,7 +84,7 @@ Architecture rules: UI components never query Sanity. Domain types come from `sr
 
 - **Animations and transitions stay under 300 ms**, except brand moments: the hero entrance, the logo page-change curtain, the services marquee, and the scroll-driven count-up and line-draw. Brand moments are slow on purpose and never block clicks or focus.
 - The page-change transition is the **logo curtain** (`PageTransition.tsx`). The owner decided against the door-handle version (PR #24): don't bring it back.
-- Known code over 300 ms outside those moments (in-place preview transitions in `globals.css`, the project card hover): bring it under 300 ms when you touch it.
+- Everything else is under 300 ms, including the in-place product preview and the project card hover. Keep it that way.
 
 ### Honest selling
 
