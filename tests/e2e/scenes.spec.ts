@@ -75,6 +75,21 @@ test("door handles are shown on a door", async ({ page }) => {
 });
 
 test("products without a scene show photos only", async ({ page }) => {
-  await openFirstProduct(page, "/catalog/technical/hinges");
+  // Categories with no scene in the CMS; use the first that has products.
+  let found = false;
+  for (const path of [
+    "/catalog/technical/hinges",
+    "/catalog/technical/drawer-systems",
+    "/catalog/kitchen-storage",
+  ]) {
+    await page.goto(path);
+    if (await page.locator("main article h3 a").count()) {
+      found = true;
+      break;
+    }
+  }
+  test.skip(!found, "no products in categories without a scene");
+  await page.locator("main article h3 a").first().click();
+  await page.waitForURL(/\/product\//);
   await expect(page.getByRole("group", { name: "אופן התצוגה" })).toHaveCount(0);
 });

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 
@@ -9,6 +9,22 @@ async function expectNoAxeViolations(page: Page) {
     results.violations,
     JSON.stringify(results.violations, null, 2),
   ).toEqual([]);
+}
+
+/**
+ * Clicks a link that navigates client-side and waits until the new page's
+ * <title> is in place. During the change Next.js briefly leaves the document
+ * with no <title>, and the old title would already pass a "not empty" check.
+ */
+async function clickAndWaitForNewTitle(page: Page, link: Locator) {
+  const before = await page.title();
+  await link.click();
+  await expect
+    .poll(async () => {
+      const title = await page.title();
+      return title.trim() !== "" && title !== before;
+    })
+    .toBe(true);
 }
 
 async function necessaryCookiesOnly(page: Page) {
@@ -138,18 +154,15 @@ test.describe("content pages", () => {
 
   test("brand and project pages list their products", async ({ page }) => {
     await page.goto("/brands");
-    await page.locator("main ul a").first().click();
+    await clickAndWaitForNewTitle(page, page.locator("main ul a").first());
     await expect(page.locator("h1")).toHaveCount(1);
-    // Client-side navigation: the new <title> lands a moment after the page.
-    await expect(page).toHaveTitle(/\S/);
     await expectNoAxeViolations(page);
 
     await page.goto("/projects");
     const project = page.locator("main article h3 a").first();
     test.skip((await project.count()) === 0, "no projects in the CMS");
-    await project.click();
+    await clickAndWaitForNewTitle(page, project);
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page).toHaveTitle(/\S/);
     await expectNoAxeViolations(page);
   });
 });

@@ -22,7 +22,7 @@ export function ProjectCard({
             alt=""
             fill
             sizes="(min-width: 1024px) 33vw, 100vw"
-            className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.02]"
+            className="object-cover motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-[1.02]"
             style={{ objectPosition: project.cover.objectPosition }}
           />
         )}
